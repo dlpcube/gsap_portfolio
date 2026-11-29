@@ -1054,3 +1054,178 @@ a.button_contact {
     grid-column: 9 / 10;
   }
 }
+
+/* ***** MOBILE (keep at the bottom of the file) ***** */
+@media (max-width: 767px) {
+  .coverStack {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .coverStackPanel {
+    position: relative;
+    overflow: visible;
+    will-change: auto;
+    padding: 3rem 1.25rem;
+    > * {
+      max-height: none;
+    }
+  }
+
+  .home {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .title_image_cont {
+    border-right: none;
+    padding: 0;
+  }
+  .title h1 {
+    font-size: 15vw;
+    text-align: center;
+  }
+  .imageContainer {
+    display: flex;
+    gap: 4%;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    & img:nth-of-type(n) {
+      position: static;
+      width: 48%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+    &:last-child:hover img {
+      transform: none;
+    }
+  }
+  .rightCol {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .about {
+    flex-direction: column;
+    height: auto;
+    > :not(:last-child)::after {
+      display: none;
+    }
+    &_title h1 {
+      writing-mode: horizontal-tb;
+      rotate: none;
+      font-size: 22vw;
+    }
+    &_paragraphs {
+      padding: 0;
+      & p {
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  // No hover on phones, so show everything
+  .courseLoad_course_minimized,
+  .projects_project_minimized {
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .courseLoad {
+    gap: 2rem;
+    & h1 {
+      font-size: 12vw;
+    }
+    &_course {
+      & h2 {
+        font-size: 1.6rem;
+      }
+      & p {
+        font-size: 1rem;
+      }
+      &_content {
+        width: 100%;
+      }
+    }
+  }
+  .projects {
+    gap: 3rem;
+    & h1 {
+      font-size: 14vw;
+    }
+    &_project {
+      flex-direction: column;
+      gap: 1rem;
+      &_description {
+        width: 100%;
+        & h2 {
+          font-size: 1.6rem;
+        }
+        &_details p {
+          font-size: 1rem;
+        }
+      }
+      &_images {
+        width: 100%;
+        padding-top: 0;
+      }
+      // extra "div" so this beats the desktop img rules
+      div img:nth-child(n) {
+        position: static;
+        display: block;
+        width: 100%;
+        height: auto;
+        transform: none;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  .section_contact {
+    height: auto;
+    flex-direction: column;
+    > :not(:last-child)::after {
+      display: none;
+    }
+    &_form_title {
+      margin: 0;
+      width: 100%;
+      & h1 {
+        font-size: 13vw;
+        text-align: center;
+      }
+    }
+  }
+  .form {
+    width: 100%;
+    height: auto;
+    padding: 2rem 0;
+    &_inputs {
+      width: 100%;
+    }
+    // 16px stops iOS zooming in on focus
+    &_group input,
+    &_group textarea {
+      width: 100%;
+      font-size: 16px;
+    }
+  }
+
+  .footer_gridContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem;
+    &_logo,
+    &_paragraph,
+    &_button {
+      flex-basis: 100%;
+    }
+    &_empty {
+      display: none;
+    }
+    &_head1 {
+      flex-basis: 100%;
+    }
+  }
+}

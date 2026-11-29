@@ -247,6 +247,9 @@ function CoverStack({ children }) {
       const panels = gsap.utils.toArray(inner.current.children);
       if (panels.length < 2) return;
 
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px)", () => {
       // Later panels sit on top of earlier ones, and every panel but the first
       // starts parked off-screen right. This has to be an explicit set: the
       // fromTo() tweens below run with immediateRender:false, so their "from"
@@ -326,7 +329,10 @@ function CoverStack({ children }) {
       return () => {
         ro.disconnect();
         clearTimeout(timeout);
+        outer.current.style.height = "";
+        lenis.start();
       };
+      });
     },
     { scope: outer },
   );
@@ -725,13 +731,6 @@ function Contact() {
 }
 
 function Footer() {
-  //function scrollToTop() {
-  lenis.scrollTo(0, {
-    duration: 2.5,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  });
-  //}
-
   return (
     <footer className={styles.footer_gridContainer}>
       <div className={styles.footer_gridContainer_logo}>
